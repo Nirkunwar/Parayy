@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pramila's Magical Universe ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #e8a0b4;
+    --gold: #f5c97a;
+    --deep: #1a0a2e;
+    --mid: #2d1b5e;
+    --lavender: #c9b8f5;
+    --cream: #fff5f9;
+    --glow: #ff9ec8;
+  }
+
+  html, body {
+    min-height: 100%;
+    background: var(--deep);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+    color: var(--cream);
+    cursor: default;
+  }
+
+  /* ─── STARS BACKGROUND ─── */
+  .stars-bg {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--d) ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    from { opacity: 0.1; transform: scale(0.8); }
+    to   { opacity: 1;   transform: scale(1.2); }
+  }
+
+  /* ─── FLOATING PETALS ─── */
+  .petal {
+    position: fixed;
+    font-size: 1.4rem;
+    animation: floatDown var(--fd) linear infinite;
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  @keyframes floatDown {
+    0%   { transform: translateY(-60px) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ─── WRAPPER ─── */
+  #app {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  /* ─── SCREENS ─── */
+  .screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 680px;
+    width: 100%;
+    animation: fadeIn 0.8s ease forwards;
+  }
+  .screen.active { display: flex; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── WELCOME SCREEN ─── */
+  .welcome-gem {
+    width: 120px; height: 120px;
+    background: radial-gradient(circle at 30% 30%, #ffd6ec, #c46b9c, #5c2a7e);
+    border-radius: 50%;
+    box-shadow: 0 0 40px #e87fbf80, 0 0 80px #b44cff40;
+    margin-bottom: 2rem;
+    animation: pulse 3s ease-in-out infinite;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 40px #e87fbf80, 0 0 80px #b44cff40; transform: scale(1); }
+    50%       { box-shadow: 0 0 60px #e87fbfc0, 0 0 120px #b44cff80; transform: scale(1.05); }
+  }
+
+  .name-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 10vw, 5.5rem);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    background: linear-gradient(135deg, #f5c97a, #e8a0b4, #c9b8f5, #f5c97a);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 4s ease infinite;
+    margin-bottom: 0.5rem;
+  }
+  @keyframes shimmer {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--lavender);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .tagline {
+    font-size: 1rem;
+    color: var(--rose);
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+    max-width: 420px;
+  }
+  /* ─── BUTTONS ─── */
+  .btn {
+    background: linear-gradient(135deg, #c46b9c, #7b3fb5);
+    color: #fff;
+    border: none;
+    padding: 0.85rem 2.5rem;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    box-shadow: 0 4px 20px #c46b9c60;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #fff3 0%, #fff0 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 30px #c46b9c90; }
+  .btn:hover::after { opacity: 1; }
+  .btn:active { transform: translateY(0); }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1.5px solid var(--lavender);
+    color: var(--lavender);
+    box-shadow: none;
+    margin-top: 1rem;
+  }
+  .btn-ghost:hover { background: #c9b8f520; box-shadow: 0 4px 20px #c9b8f540; }
+
+  /* ─── QUIZ ─── */
+  .quiz-header {
+    margin-bottom: 2rem;
+    width: 100%;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: #ffffff20;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    border-radius: 10px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  }
+
+  .q-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--lavender);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .q-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+  }
+
+  .q-emoji {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    width: 100%;
+    margin-bottom: 1.5rem;
+  }
+
+  .option-card {
+    background: linear-gradient(135deg, #ffffff0d, #ffffff05);
+    border: 1.5px solid #ffffff20;
+    border-radius: 18px;
+    padding: 1.2rem 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .option-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--rose), var(--lavender));
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 18px;
+  }
+  .option-card:hover { border-color: var(--rose); transform: translateY(-3px); }
+  .option-card:hover::before { opacity: 0.15; }
+  .option-card.selected { border-color: var(--gold); background: linear-gradient(135deg, #e8a0b415, #c9b8f510); }
+  .option-card.selected::before { opacity: 0.2; }
+
+  .option-emoji { font-size: 1.8rem; display: block; margin-bottom: 0.5rem; position: relative; z-index: 1; }
+  .option-text { font-size: 0.9rem; color: var(--cream); position: relative; z-index: 1; line-height: 1.4; }
+  /* ─── RESULT ─── */
+  .result-gem {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    animation: resultPop 0.6s cubic-bezier(.34,1.56,.64,1) forwards, pulse 3s 0.6s ease-in-out infinite;
+    transform: scale(0);
+  }
+  @keyframes resultPop {
+    to { transform: scale(1); }
+  }
+
+  .result-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.6rem, 6vw, 2.8rem);
+    font-weight: 300;
+    margin-bottom: 0.25rem;
+    letter-spacing: 0.05em;
+  }
+  .result-type {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .result-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #e8d5ef;
+    max-width: 480px;
+    margin-bottom: 2rem;
+  }
+
+  .traits {
+    display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center;
+    margin-bottom: 2rem;
+  }
+  .trait {
+    background: linear-gradient(135deg, #c46b9c30, #7b3fb530);
+    border: 1px solid #c9b8f540;
+    border-radius: 50px;
+    padding: 0.4rem 1.1rem;
+    font-size: 0.8rem;
+    color: var(--lavender);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── CONFETTI ─── */
+  .confetti-piece {
+    position: fixed;
+    width: 10px; height: 10px;
+    top: -20px;
+    border-radius: 50%;
+    animation: confettiFall var(--cf) linear forwards;
+    pointer-events: none;
+    z-index: 999;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg) scale(0.5); opacity: 0; }
+  }
+
+  /* ─── LETTER REVEAL ─── */
+  .letter {
+    display: inline-block;
+    animation: letterPop 0.5s cubic-bezier(.34,1.56,.64,1) forwards;
+    opacity: 0;
+  }
+  @keyframes letterPop {
+    to { opacity: 1; transform: scale(1); }
+    from { opacity: 0; transform: scale(0.5) translateY(20px); }
+  }
+
+  /* ─── SECRET DOOR (mini game 2) ─── */
+  .doors-row {
+    display: flex; gap: 1rem; justify-content: center;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
+  }
+  .door {
+    width: 110px; height: 150px;
+    background: linear-gradient(180deg, #3d1f7e, #1e0f45);
+    border: 2px solid #c9b8f540;
+    border-radius: 14px 14px 0 0;
+    cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    transform-origin: left center;
+  }
+  .door:hover { border-color: var(--gold); box-shadow: 0 0 20px #f5c97a50; transform: translateX(8px); }
+  .door.opened {
+    animation: doorOpen 0.6s ease forwards;
+  }
+  @keyframes doorOpen {
+    0%   { transform: perspective(400px) rotateY(0deg); }
+    100% { transform: perspective(400px) rotateY(-80deg); opacity: 0.3; }
+  }
+  .door-prize {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 2rem;
+    opacity: 0;
+    animation: prizeReveal 0.4s 0.3s ease forwards;
+  }
+  @keyframes prizeReveal {
+    to { opacity: 1; transform: scale(1.1); }
+  }
+  .door-label {
+    font-size: 0.7rem;
+    color: var(--lavender);
+    margin-top: 0.3rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* ─── MEMORY MATCH ─── */
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.7rem;
+    margin: 1.5rem auto;
+    max-width: 340px;
+  }
+  .mem-card {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    cursor: pointer;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.4s ease;
+  }
+  .mem-card.flipped { transform: rotateY(180deg); }
+  .mem-card.matched { transform: rotateY(180deg); pointer-events: none; }
+  .mem-card .face, .mem-card .back {
+    position: absolute; inset: 0;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    backface-visibility: hidden;
+    font-size: 1.8rem;
+  }
+  .mem-card .back {
+    background: linear-gradient(135deg, #3d1f7e, #1e0f45);
+    border: 1.5px solid #c9b8f540;
+    font-size: 1.2rem; color: var(--lavender);
+  }
+  .mem-card .face {
+    background: linear-gradient(135deg, #5c2a7e, #c46b9c40);
+    border: 1.5px solid var(--rose);
+    transform: rotateY(180deg);
+  }
+  .mem-card.matched .face {
+    background: linear-gradient(135deg, #f5c97a30, #e8a0b430);
+    border-color: var(--gold);
+    box-shadow: 0 0 15px #f5c97a60;
+  }
+
+  .score-display {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+ }
+  /* ─── SECTION TITLES ─── */
+  .sec-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 6vw, 2.8rem);
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+  }
+  .sec-desc {
+    font-size: 0.9rem;
+    color: #c9b8f5b0;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  /* ─── MENU ─── */
+  .menu-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    width: 100%;
+    margin: 1.5rem 0;
+  }
+  @media(max-width: 520px) { .menu-cards { grid-template-columns: 1fr; } }
+  .menu-card {
+    background: linear-gradient(135deg, #ffffff08, #ffffff04);
+    border: 1.5px solid #ffffff18;
+    border-radius: 20px;
+    padding: 1.5rem 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative; overflow: hidden;
+  }
+  .menu-card::before {
+    content: ''; position: absolute; inset: 0; opacity: 0;
+    border-radius: 20px;
+    transition: opacity 0.3s;
+  }
+  .menu-card:nth-child(1)::before { background: linear-gradient(135deg, #e8a0b420, #f5c97a10); }
+  .menu-card:nth-child(2)::before { background: linear-gradient(135deg, #c9b8f520, #c46b9c10); }
+  .menu-card:nth-child(3)::before { background: linear-gradient(135deg, #7b3fb520, #c9b8f510); }
+  .menu-card:hover { transform: translateY(-5px); border-color: var(--rose); }
+  .menu-card:hover::before { opacity: 1; }
+  .menu-icon { font-size: 2.5rem; margin-bottom: 0.7rem; display: block; }
+  .menu-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; margin-bottom: 0.3rem; }
+  .menu-desc { font-size: 0.75rem; color: #c9b8f580; line-height: 1.4; }
+
+  /* ─── WISH FINAL ─── */
+  .wish-card {
+    background: linear-gradient(135deg, #2d1b5e80, #1a0a2e80);
+    border: 1px solid var(--rose);
+    border-radius: 24px;
+    padding: 2rem 1.5rem;
+    max-width: 460px;
+    box-shadow: 0 0 40px #e8a0b430, inset 0 0 40px #c9b8f510;
+  }
+  .wish-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+
+  /* ─── HIDE UTIL ─── */
+  .hidden { display: none !important; }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose), transparent);
+    margin: 1.5rem auto;
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars Background -->
+<div class="stars-bg" id="stars"></div>
+
+<!-- Floating Petals -->
+<div id="petals"></div>
+
+<div id="app">
+
+  <!-- ══ SCREEN 0: WELCOME ══ -->
+  <div class="screen active" id="s-welcome">
+    <div class="welcome-gem">✨</div>
+    <div class="name-title" id="nameReveal">Pramila</div>
+    <div class="subtitle">A universe crafted just for you</div>
+    <p class="tagline">
+      Beyond the stars, between the petals of every flower — a magical world waited for the right soul.<br>
+      <strong>That soul is you.</strong>
+    </p>
+    <button class="btn" onclick="goTo('s-menu')">Enter My World 🌸</button>
+  </div>
+
+  <!-- ══ SCREEN: MAIN MENU ══ -->
+  <div class="screen" id="s-menu">
+    <div class="sec-label">Your Magical Kingdom</div>
+    <div class="sec-title">What shall we do,<br><em>Pramila?</em></div>
+    <div class="sec-desc">Three enchanted experiences await. Choose your adventure.</div>
+    <div class="menu-cards">
+      <div class="menu-card" onclick="startQuiz()">
+        <span class="menu-icon">🔮</span>
+        <div class="menu-title">Soul Quiz</div>
+        <div class="menu-desc">Discover your magical element & true essence</div>
+      </div>
+      <div class="menu-card" onclick="goTo('s-doors')">
+        <span class="menu-icon">🚪</span>
+        <div class="menu-title">Secret Doors</div>
+        <div class="menu-desc">Choose a door — each hides a surprise treasure</div>
+      </div>
+      <div class="menu-card" onclick="startMemory()">
+        <span class="menu-icon">🃏</span>
+        <div class="menu-title">Memory Match</div>
+        <div class="menu-desc">Find all the magical pairs to unlock your wish</div>
+      </div>
+    </div>
+    <button class="btn-ghost btn" onclick="goTo('s-welcome')">← Back</button>
+  </div>
+
+  <!-- ══ SCREEN: QUIZ ══ -->
+  <div class="screen" id="s-quiz">
+    <div class="quiz-header">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="q-label" id="qLabel">Question 1 of 6</div>
+    </div>
+    <span class="q-emoji" id="qEmoji">🌙</span>
+    <div class="q-text" id="qText">Loading...</div>
+    <div class="divider"></div>
+    <div class="options-grid" id="optionsGrid"></div>
+    <button class="btn hidden" id="nextBtn" onclick="nextQuestion()">Next ✨</button>
+    <button class="btn-ghost btn" onclick="goTo('s-menu')" style="margin-top:0.5rem">← Menu</button>
+  </div>
+
+  <!-- ══ SCREEN: RESULT ══ -->
+  <div class="screen" id="s-result">
+    <div class="result-gem" id="resultGem"></div>
+    <div class="result-type" id="resultType"></div>
+    <div class="result-title" id="resultTitle"></div>
+    <p class="result-desc" id="resultDesc"></p>
+    <div class="traits" id="resultTraits"></div>
+    <button class="btn" onclick="launchConfetti(); goTo('s-wish')">Claim Your Magic ✨</button>
+    <button class="btn-ghost btn" onclick="startQuiz()">Try Again</button>
+  </div>
+
+  <!-- ══ SCREEN: SECRET DOORS ══ -->
+  <div class="screen" id="s-doors">
+    <div class="sec-label">Choose Wisely</div>
+    <div class="sec-title">Secret Doors</div>
+    <div class="sec-desc" id="doorsDesc">Each door hides something magical. Pick one, Pramila...</div>
+    <div class="doors-row" id="doorsRow"></div>
+    <div id="doorReveal" class="hidden wish-card" style="margin:1rem auto;">
+      <div class="wish-text" id="doorMsg"></div>
+    </div>
+    <div style="margin-top:1rem; display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;">
+      <button class="btn hidden" id="doorAgainBtn" onclick="resetDoors()">Try Again 🚪</button>
+      <button class="btn-ghost btn" onclick="goTo('s-menu')">← Menu</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN: MEMORY ══ -->
+  <div class="screen" id="s-memory">
+    <div class="sec-label">Memory Match</div>
+    <div class="sec-title">Find the Pairs</div>
+    <div class="score-display" id="memScore">Pairs: 0 / 6 &nbsp;|&nbsp; Moves: 0</div>
+    <div class="memory-grid" id="memGrid"></div>
+    <div id="memWin" class="hidden wish-card" style="margin:1rem auto;">
+      <div class="wish-text">✨ You found all the pairs!<br>Your magical gift: <span id="memPrize" style="color:var(--gold)"></span></div>
+    </div>
+    <div style="margin-top:1rem; display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;">
+      <button class="btn" id="memRestartBtn" onclick="startMemory()">Restart 🔄</button>
+      <button class="btn-ghost btn" onclick="goTo('s-menu')">← Menu</button>
+    </div>
+  </div>
+<!-- ══ SCREEN: WISH ══ -->
+  <div class="screen" id="s-wish">
+    <div class="welcome-gem" style="margin-bottom:1.5rem">🌟</div>
+    <div class="sec-label">A Message For You</div>
+    <div class="sec-title">Dear Pramila...</div>
+    <div class="divider"></div>
+    <div class="wish-card">
+      <div class="wish-text">
+        "You are not just a girl with a name —<br>
+        you are a whole universe in bloom. 🌸<br><br>
+        Every laugh you give lights up a star.<br>
+        Every dream you hold writes a new constellation.<br><br>
+        May your life always feel as magical<br>
+        as this little world made just for you."
+      </div>
+      <div style="font-size:0.85rem; color:var(--lavender); margin-top:1rem;">— Made with ♡ for Pramila</div>
+    </div>
+    <div class="divider"></div>
+    <button class="btn" onclick="launchConfetti()">Shower Stars ✨</button>
+    <button class="btn-ghost btn" onclick="goTo('s-menu')" style="margin-top:0.7rem">← Play More</button>
+  </div>
+
+</div><!-- /app -->
+
+<script>
+// ═══════════════════════════════════════
+// STARS & PETALS SETUP
+// ═══════════════════════════════════════
+(function setupStars() {
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 3 + 1;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%; top:${Math.random()*100}%;
+      --d:${(Math.random()*3+1).toFixed(1)}s;
+      animation-delay:${(Math.random()*3).toFixed(1)}s;
+    `;
+    container.appendChild(s);
+  }
+})();
+
+(function setupPetals() {
+  const emojis = ['🌸','🌺','✨','💫','🌼','🌷'];
+  const container = document.getElementById('petals');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      --fd:${(Math.random()*12+8).toFixed(1)}s;
+      animation-delay:${(Math.random()*12).toFixed(1)}s;
+    `;
+    container.appendChild(p);
+  }
+})();
+
+// ═══════════════════════════════════════
+// SCREEN NAVIGATION
+// ═══════════════════════════════════════
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  el.style.animation = 'none'; el.offsetHeight;
+  el.style.animation = '';
+}
+
+// ═══════════════════════════════════════
+// CONFETTI
+// ═══════════════════════════════════════
+function launchConfetti() {
+  const colors = ['#e8a0b4','#f5c97a','#c9b8f5','#ff9ec8','#fff','#7b3fb5'];
+  for (let i = 0; i < 80; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.cssText = `
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      width:${Math.random()*12+5}px; height:${Math.random()*12+5}px;
+      border-radius:${Math.random()>0.5?'50%':'3px'};
+      --cf:${(Math.random()*2+1.5).toFixed(1)}s;
+      animation-delay:${(Math.random()*0.5).toFixed(2)}s;
+    `;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+
+// ═══════════════════════════════════════
+// QUIZ DATA
+// ═══════════════════════════════════════
+const questions = [
+  {
+    emoji: '🌅', text: 'If you could start every morning with one thing, what would it be?',
+    options: [
+      { emoji:'☕', text:'A warm cup of tea in silence', val:'earth' },
+      { emoji:'📖', text:'Reading something inspiring', val:'air' },
+      { emoji:'🎵', text:'Music that lifts my mood', val:'fire' },
+      { emoji:'🌊', text:'Sitting near water and daydreaming', val:'water' },
+    ]
+  },
+  {
+    emoji: '🌙', text: 'What does your ideal night feel like?',
+    options: [
+      { emoji:'🕯️', text:'Cozy candles, soft blanket, peace', val:'earth' },
+      { emoji:'🌟', text:'Watching stars and wondering', val:'air' },
+      { emoji:'🎉', text:'Laughing hard with people I love', val:'fire' },
+      { emoji:'🎨', text:'Creating something beautiful alone', val:'water' },
+    ]
+  },
+  {
+    emoji: '💭', text: 'What do people love most about you?',
+    options: [
+      { emoji:'🤗', text:'My warmth — I make everyone feel safe', val:'earth' },
+      { emoji:'💡', text:'My ideas — I see things differently', val:'air' },
+      { emoji:'⚡', text:'My energy — I make things happen', val:'fire' },
+      { emoji:'🫀', text:'My depth — I feel everything deeply', val:'water' },
+    ]
+  },
+  {
+    emoji: '🎁', text: 'You find a magical gift. What is it?',
+    options: [
+      { emoji:'🌿', text:'A garden that blooms in any season', val:'earth' },
+      { emoji:'🦋', text:'The ability to speak to the wind', val:'air' },
+      { emoji:'🔥', text:'A flame that never goes out', val:'fire' },
+      { emoji:'💎', text:'A mirror showing your truest self', val:'water' },
+    ]
+  },
+  {
+    emoji: '🌍', text: 'Which world would you escape to?',
+    options: [
+      { emoji:'🏡', text:'A quiet cottage in the mountains', val:'earth' },
+      { emoji:'🏙️', text:'A floating city in the clouds', val:'air' },
+      { emoji:'🌋', text:'An island with magical auroras', val:'fire' },
+      { emoji:'🌊', text:'An underwater kingdom of secrets', val:'water' },
+    ]
+  },
+  {
+    emoji: '💫', text: 'When you are at your best, you feel like...',
+    options: [
+      { emoji:'🌳', text:'A tree — rooted, strong, giving shade', val:'earth' },
+      { emoji:'🌬️', text:'The wind — free, curious, everywhere', val:'air' },
+      { emoji:'☀️', text:'The sun — bright, warm, unstoppable', val:'fire' },
+      { emoji:'🌊', text:'The ocean — deep, emotional, infinite', val:'water' },
+    ]
+  }
+];
+const results = {
+  earth: {
+    gem: '🌿', type: 'EARTH SPIRIT', title: 'The Grounded Soul',
+    color: 'linear-gradient(135deg, #4a8c5c, #2d5e3a)',
+    desc: "Pramila, you are the kind of person who makes everywhere feel like home. You carry warmth like the earth carries roots — deeply, quietly, and with incredible strength. People feel safe just being near you. You don't need the spotlight; you are the foundation that holds everything together.",
+    traits: ['🌿 Nurturing', '🍂 Steady', '🤍 Loyal', '🌸 Graceful', '🏔️ Strong']
+  },
+  air: {
+    gem: '🦋', type: 'AIR SPIRIT', title: 'The Free-Spirited Dreamer',
+    color: 'linear-gradient(135deg, #5b8ccc, #3a5fa0)',
+    desc: "Pramila, your mind is your greatest gift — vast, curious, and endlessly creative. You think in ways others haven't discovered yet. You carry ideas like the wind carries seeds — spreading beauty wherever you go. Freedom is your nature, and wonder is your language.",
+    traits: ['💡 Curious', '🦋 Free', '🌌 Creative', '📚 Wise', '✨ Imaginative']
+  },
+  fire: {
+    gem: '🔥', type: 'FIRE SPIRIT', title: 'The Unstoppable Flame',
+    color: 'linear-gradient(135deg, #cc5b5b, #a03a3a)',
+    desc: "Pramila, there is a fire in you that cannot be dimmed. You walk into rooms and the energy shifts. You feel passionately, love fiercely, and chase your dreams with a boldness that most people only wish they had. You were born to lead, to inspire, and to light up the dark.",
+    traits: ['⚡ Passionate', '🔥 Bold', '👑 Leader', '💃 Vivid', '🌟 Radiant']
+  },
+  water: {
+    gem: '🌊', type: 'WATER SPIRIT', title: 'The Deep & Beautiful',
+    color: 'linear-gradient(135deg, #5b7ecc, #3a4fa0)',
+    desc: "Pramila, you feel things with extraordinary depth. Your emotional intelligence is a superpower — you understand people at a level that's almost magical. Like water, you can be gentle, or powerful, or the most peaceful thing in the world. Your sensitivity is not weakness; it's your greatest strength.",
+    traits: ['🌊 Deep', '🫀 Empathetic', '🎨 Artistic', '🔮 Intuitive', '💙 Compassionate']
+  }
+};
+
+// ═══════════════════════════════════════
+// QUIZ LOGIC
+// ═══════════════════════════════════════
+let currentQ = 0, answers = {earth:0,air:0,fire:0,water:0}, selectedAnswer = null;
+
+function startQuiz() {
+  currentQ = 0; answers = {earth:0,air:0,fire:0,water:0}; selectedAnswer = null;
+  goTo('s-quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const pct = (currentQ / questions.length) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('qLabel').textContent = `Question ${currentQ+1} of ${questions.length}`;
+  document.getElementById('qEmoji').textContent = q.emoji;
+  document.getElementById('qText').textContent = q.text;
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const card = document.createElement('div');
+    card.className = 'option-card';
+    card.innerHTML = `<span class="option-emoji">${opt.emoji}</span><div class="option-text">${opt.text}</div>`;
+    card.style.animationDelay = (i * 0.1) + 's';
+    card.onclick = () => selectOption(card, opt.val);
+    grid.appendChild(card);
+  });
+
+  selectedAnswer = null;
+  document.getElementById('nextBtn').classList.add('hidden');
+}
+
+function selectOption(card, val) {
+  document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedAnswer = val;
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+
+function nextQuestion() {
+  if (!selectedAnswer) return;
+  answers[selectedAnswer]++;
+  currentQ++;
+  if (currentQ >= questions.length) {
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResult() {
+  const winner = Object.entries(answers).sort((a,b) => b[1]-a[1])[0][0];
+  const r = results[winner];
+  document.getElementById('resultGem').textContent = r.gem;
+  document.getElementById('resultGem').style.background = r.color;
+  document.getElementById('resultGem').style.boxShadow = '0 0 40px #e8a0b450, 0 0 80px #c9b8f530';
+  document.getElementById('resultType').textContent = r.type;
+  document.getElementById('resultTitle').textContent = r.title;
+  document.getElementById('resultDesc').textContent = r.desc;
+  const traitsEl = document.getElementById('resultTraits');
+  traitsEl.innerHTML = r.traits.map(t => `<span class="trait">${t}</span>`).join('');
+  goTo('s-result');
+  launchConfetti();
+}
+
+// ═══════════════════════════════════════
+// SECRET DOORS
+// ═══════════════════════════════════════
+const doorPrizes = [
+  { emoji: '🌹', front: '🚪', title: 'Love & Light', msg: '🌹 You carry love wherever you go, Pramila. The universe sees your kind heart and it is sending back tenfold what you have given to others. Beautiful things are coming your way.' },
+  { emoji: '🌟', front: '🚪', title: 'Star Destiny', msg: '🌟 You were born for greatness, Pramila. There is a star in the sky with your name on it — and every step you take is leading you exactly where you are meant to be.' },
+  { emoji: '🦋', front: '🚪', title: 'New Beginning', msg: '🦋 You are in a beautiful transformation, Pramila. Like a butterfly, your best chapter is just beginning. Trust the process and spread your wings fearlessly.' },
+  { emoji: '💎', front: '🚪', title: 'Inner Treasure', msg: '💎 The rarest gem in the universe is already inside you, Pramila. Your intelligence, your sensitivity, your soul — these are treasures no one can take away.' },
+  { emoji: '🏆', front: '🚪', title: 'Victory Ahead', msg: '🏆 Victory is written in your future, Pramila. Whatever you have been working for, struggling for, dreaming of — it is coming. Keep going.' },
+  { emoji: '🌸', front: '🚪', title: 'Bloom Season', msg: '🌸 Your bloom season has arrived, Pramila. Everything that has been dormant is ready to flower. This is your time — the world needs exactly who you are.' },
+];
+
+let doorsOpened = false;
+
+function setupDoors() {
+  const row = document.getElementById('doorsRow');
+  row.innerHTML = '';
+  document.getElementById('doorReveal').classList.add('hidden');
+  document.getElementById('doorAgainBtn').classList.add('hidden');
+  document.getElementById('doorsDesc').textContent = 'Each door hides something magical. Pick one, Pramila...';
+  doorsOpened = false;
+
+  const shuffled = [...doorPrizes].sort(() => Math.random() - 0.5);
+  shuffled.forEach((prize, i) => {
+    const door = document.createElement('div');
+    door.className = 'door';
+    door.innerHTML = `<span style="font-size:2.5rem">🚪</span><div class="door-label">Door ${i+1}</div>`;
+    door.onclick = () => openDoor(door, prize, shuffled);
+    row.appendChild(door);
+  });
+}
+
+function openDoor(door, prize, allDoors) {
+  if (doorsOpened) return;
+  doorsOpened = true;
+  door.classList.add('opened');
+  door.innerHTML = `<span style="font-size:2.5rem; animation: prizeReveal 0.4s 0.3s ease forwards; opacity:0; display:block">${prize.emoji}</span>`;
+
+  // reveal others lightly
+  setTimeout(() => {
+    document.querySelectorAll('.door').forEach((d, i) => {
+      if (d !== door) {
+        d.style.opacity = '0.4';
+        d.style.transform = 'scale(0.95)';
+      }
+    });
+    document.getElementById('doorsDesc').textContent = `You found: "${prize.title}"!`;
+    document.getElementById('doorMsg').textContent = prize.msg;
+    document.getElementById('doorReveal').classList.remove('hidden');
+    document.getElementById('doorAgainBtn').classList.remove('hidden');
+    launchConfetti();
+  }, 700);
+}
+
+function resetDoors() { setupDoors(); }
+
+// ═══════════════════════════════════════
+// MEMORY MATCH
+// ═══════════════════════════════════════
+const memEmojis = ['🌸','🦋','🌟','💎','🔮','🌙'];
+const memPrizes = [
+  'A wish of your choice comes true 🌟',
+  'You are the luckiest girl today 🍀',
+  'Infinite happiness surrounds you 🌸',
+  'Your dreams are closer than ever 💫',
+  'You are pure magic, Pramila ✨',
+  'Joy is your forever companion 🌈',
+];
+
+let memCards = [], flipped = [], matched = 0, moves = 0, canFlip = true;
+
+function startMemory() {
+  flipped = []; matched = 0; moves = 0; canFlip = true;
+  document.getElementById('memWin').classList.add('hidden');
+  document.getElementById('memScore').textContent = 'Pairs: 0 / 6 | Moves: 0';
+  goTo('s-memory');
+
+  const pairs = [...memEmojis, ...memEmojis].sort(() => Math.random() - 0.5);
+  const grid = document.getElementById('memGrid');
+  grid.innerHTML = '';
+  memCards = [];
+
+  pairs.forEach((emoji, i) => {
+    const card = document.createElement('div');
+    card.className = 'mem-card';
+    card.dataset.emoji = emoji;
+    card.dataset.index = i;
+    card.innerHTML = `
+      <div class="back">✨</div>
+      <div class="face">${emoji}</div>
+    `;
+    card.onclick = () => flipCard(card);
+    grid.appendChild(card);
+    memCards.push(card);
+  });
+}
+
+function flipCard(card) {
+  if (!canFlip) return;
+  if (card.classList.contains('flipped') || card.classList.contains('matched')) return;
+  card.classList.add('flipped');
+  flipped.push(card);
+
+  if (flipped.length === 2) {
+    canFlip = false;
+    moves++;
+    updateMemScore();
+    const [a, b] = flipped;
+    if (a.dataset.emoji === b.dataset.emoji) {
+      a.classList.add('matched'); b.classList.add('matched');
+      matched++;
+      flipped = [];
+      canFlip = true;
+      updateMemScore();
+      if (matched === memEmojis.length) {
+        setTimeout(() => {
+          launchConfetti();
+          document.getElementById('memPrize').textContent = memPrizes[Math.floor(Math.random() * memPrizes.length)];
+          document.getElementById('memWin').classList.remove('hidden');
+        }, 400);
+      }
+    } else {
+      setTimeout(() => {
+        a.classList.remove('flipped'); b.classList.remove('flipped');
+        flipped = []; canFlip = true;
+      }, 900);
+    }
+  }
+}
+
+function updateMemScore() {
+  document.getElementById('memScore').textContent = `Pairs: ${matched} / 6 | Moves: ${moves}`;
+}
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+window.addEventListener('load', () => {
+  setupDoors();
+  // Animate name letters on welcome
+  const nameEl = document.getElementById('nameReveal');
+  const name = nameEl.textContent;
+  nameEl.innerHTML = name.split('').map((l, i) =>
+    `<span class="letter" style="animation-delay:${0.3 + i*0.08}s">${l}</span>`
+  ).join('');
+});
+
+// patch goTo to also setup doors when navigating there
+const _origGoTo = goTo;
+window.goTo = function(id) {
+  if (id === 's-doors') setupDoors();
+  _origGoTo(id);
+};
+</script>
+</body>
+</html>
+
+
+
+
+
+
